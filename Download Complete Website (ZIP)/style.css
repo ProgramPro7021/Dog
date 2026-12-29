@@ -1,0 +1,346 @@
+:root {
+    color-scheme: dark;
+    --ink: #11140f;
+    --cream: #eee7d8;
+    --muted: #a6aa9c;
+    --gold: #b1a17e
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0;
+    color: var(--cream);
+    background: #0b0f0b;
+    font-family: Georgia, 'Times New Roman', serif
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(#10160fd9, #0c120ceb), url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1800&q=80') center/cover no-repeat
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+.site-header {
+    min-height: 88px;
+    padding: 20px clamp(20px, 5vw, 100px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    border-bottom: 1px solid #ffffff22;
+    background: #0d100dba
+}
+
+.brand {
+    font-size: 19px;
+    letter-spacing: .25em;
+    white-space: nowrap
+}
+
+.brand small {
+    display: block;
+    font: 9px Arial, sans-serif;
+    letter-spacing: .4em;
+    color: #a7aa9e;
+    margin-top: 8px
+}
+
+.site-header nav {
+    display: flex;
+    gap: clamp(14px, 3vw, 42px)
+}
+
+.site-header nav a {
+    font: 11px Arial, sans-serif;
+    letter-spacing: .16em;
+    color: #c3c5bb
+}
+
+.site-header nav a:hover {
+    color: white
+}
+
+.intro {
+    text-align: center;
+    padding: clamp(70px, 9vw, 140px) 20px clamp(65px, 7vw, 105px);
+    background: #10130fe8
+}
+
+.overline {
+    font: 10px Arial, sans-serif;
+    letter-spacing: .4em;
+    color: var(--gold);
+    text-transform: uppercase
+}
+
+.intro h1 {
+    font-size: clamp(42px, 6vw, 90px);
+    font-weight: 400;
+    letter-spacing: .16em;
+    margin: 20px 0 23px
+}
+
+.intro>p:not(.overline) {
+    max-width: 520px;
+    margin: auto;
+    font: 13px/2 Arial, sans-serif;
+    color: var(--muted)
+}
+
+.accent-line {
+    display: block;
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+    margin: 30px auto 0
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(125px, 17vw, 280px);
+    grid-auto-flow: dense;
+    gap: 9px;
+    padding: 9px clamp(9px, 1.4vw, 25px) 75px;
+    background: #10130ff0
+}
+
+.photo {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 40%, #3d5038, #1a241b 60%, #101710);
+    border: 0;
+    padding: 0;
+    cursor: zoom-in;
+    text-align: left;
+    color: var(--cream);
+    min-width: 0
+}
+
+.photo.wide {
+    grid-column: span 2
+}
+
+.photo.tall {
+    grid-row: span 2
+}
+
+.photo.feature {
+    grid-column: span 2;
+    grid-row: span 2
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.78) saturate(.84);
+    transition: transform .65s ease, filter .65s ease
+}
+
+.photo:hover img,
+.photo:focus-visible img {
+    transform: scale(1.055);
+    filter: brightness(1) saturate(1.05)
+}
+
+.photo .label {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 36px 20px 18px;
+    background: linear-gradient(transparent, #000a);
+    font: 11px Arial, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity .3s
+}
+
+.photo:hover .label,
+.photo:focus-visible .label {
+    opacity: 1
+}
+
+.photo .fallback {
+    display: none;
+    position: absolute;
+    inset: 0;
+    place-items: center;
+    text-align: center;
+    color: #c4c7b8;
+    font: 12px Arial, sans-serif;
+    letter-spacing: .15em
+}
+
+.photo.missing .fallback {
+    display: grid
+}
+
+.photo.missing img {
+    display: none
+}
+
+.photo:focus-visible,
+.lightbox-close:focus-visible,
+a:focus-visible {
+    outline: 2px solid #e4d4aa;
+    outline-offset: 3px
+}
+
+.about {
+    text-align: center;
+    background: #11140ff0;
+    padding: 85px 20px 95px;
+    border-top: 1px solid #ffffff14
+}
+
+.about h2 {
+    font-size: clamp(22px, 3vw, 36px);
+    font-weight: 400;
+    letter-spacing: .13em
+}
+
+.about>p:not(.overline) {
+    font: 13px/2 Arial, sans-serif;
+    color: var(--muted);
+    max-width: 510px;
+    margin: 0 auto 30px
+}
+
+.contact {
+    display: inline-block;
+    padding: 15px 30px;
+    border: 1px solid #929788;
+    font: 11px Arial, sans-serif;
+    letter-spacing: .18em
+}
+
+.contact:hover {
+    background: var(--cream);
+    color: var(--ink)
+}
+
+footer {
+    text-align: center;
+    padding: 30px 12px 40px;
+    background: #10130ff0;
+    border-top: 1px solid #ffffff15;
+    color: #858a7f;
+    font: 10px Arial, sans-serif;
+    letter-spacing: .13em
+}
+
+.lightbox[hidden] {
+    display: none
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #050705f2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 22px 35px
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: calc(100vh - 140px);
+    object-fit: contain
+}
+
+.lightbox-caption {
+    font: 12px Arial, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #d4d4cb
+}
+
+.lightbox-close {
+    position: absolute;
+    right: 26px;
+    top: 16px;
+    border: 0;
+    background: none;
+    color: white;
+    font-size: 35px;
+    cursor: pointer
+}
+
+@media(max-width:900px) {
+    .gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: clamp(140px, 24vw, 250px)
+    }
+}
+
+@media(max-width:600px) {
+    .site-header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 22px 14px
+    }
+
+    .intro {
+        padding: 70px 20px 60px
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: clamp(125px, 34vw, 220px);
+        gap: 6px;
+        padding: 6px 6px 45px
+    }
+
+    .photo.feature {
+        grid-column: span 2;
+        grid-row: span 2
+    }
+
+    .photo.wide {
+        grid-column: span 2
+    }
+
+    .photo.tall {
+        grid-row: span 2
+    }
+
+    .photo .label {
+        opacity: 1;
+        font-size: 9px;
+        padding: 24px 10px 10px
+    }
+
+    .about {
+        padding: 65px 20px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto
+    }
+
+    .photo img,
+    .photo .label {
+        transition: none
+    }
+}
